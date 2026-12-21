@@ -1,0 +1,29 @@
+name: NightList SonarQube
+
+# Added to this fork by NightList. No coverage is collected here, so coverage is excluded from the gate.
+on:
+  push:
+    branches: [main]
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+
+jobs:
+  sonar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - uses: SonarSource/sonarqube-scan-action@df8fcbf68e4d0aa897a60b23717c13dec6bfe079 # v9.0.0
+        with:
+          args: >
+            -Dsonar.organization=kartikey-codes
+            -Dsonar.projectKey=kartikey-codes_python-dotenv
+            -Dsonar.sources=src
+            -Dsonar.tests=tests
+            -Dsonar.coverage.exclusions=**/*
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
